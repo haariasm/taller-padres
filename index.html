@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- =============================================
+       TÍTULO DE LA PÁGINA — Modifica aquí
+  ============================================= -->
+  <title>Taller para Padres · Regulación, Rutinas y Límites</title>
+
+  <!-- Google Fonts: Lora (display) + Nunito (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS VARIABLES — Cambia la paleta aquí fácilmente
+    ============================================================ */
+    :root {
+      --cream:       #fdf8f3;
+      --warm-white:  #fffcf8;
+      --beige:       #f0e8dd;
+      --beige-dark:  #e2d5c8;
+      --terracotta:  #c97c5d;
+      --terra-light: #e8a98a;
+      --terra-dark:  #a5624a;
+      --sage:        #7a9e87;
+      --sage-light:  #a8c4b0;
+      --sage-dark:   #5a7d67;
+      --text-main:   #2e2520;
+      --text-soft:   #6b5c52;
+      --text-muted:  #9c8a80;
+      --shadow-sm:   0 2px 8px rgba(100,70,50,0.08);
+      --shadow-md:   0 6px 24px rgba(100,70,50,0.12);
+      --shadow-lg:   0 16px 48px rgba(100,70,50,0.15);
+      --radius-sm:   10px;
+      --radius-md:   18px;
+      --radius-lg:   28px;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ============================================================
+       UTILITY
+    ============================================================ */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section { padding: 72px 0; }
+
+    /* ============================================================
+       DECORATIVE BLOB BACKGROUND
+    ============================================================ */
+    .blob-bg {
+      position: fixed;
+      top: -200px;
+      right: -200px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(ellipse at center, #e8d5c8 0%, transparent 70%);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .blob-bg-2 {
+      position: fixed;
+      bottom: -150px;
+      left: -150px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(ellipse at center, #c2d8c9 0%, transparent 70%);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ============================================================
+       HEADER / NAVBAR
+    ============================================================ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(253,248,243,0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--beige);
+      padding: 14px 24px;
+    }
+
+    .nav-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* =============================================
+       NOMBRE TERAPEUTA en el header — Modifica aquí
+    ============================================= */
+    .nav-brand {
+      font-family: 'Lora', serif;
+      font-size: 1.05rem;
+      color: var(--text-soft);
+      letter-spacing: 0.01em;
+    }
+
+    .nav-brand span {
+      color: var(--terracotta);
+      font-style: italic;
+    }
+
+    .nav-cta {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--terra-dark);
+      background: var(--beige);
+      border: 1.5px solid var(--beige-dark);
+      padding: 7px 18px;
+      border-radius: 50px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .nav-cta:hover {
+      background: var(--beige-dark);
+      transform: translateY(-1px);
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      position: relative;
+      z-index: 1;
+      padding: 80px 24px 64px;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sage-dark);
+      background: #dceee2;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.1s ease forwards;
+    }
+
+    /* =============================================
+       TÍTULO PRINCIPAL HERO — Modifica aquí
+    ============================================= */
+    .hero h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(2rem, 5.5vw, 3rem);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-main);
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.25s ease forwards;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .hero-sub {
+      font-size: 1.08rem;
+      color: var(--text-soft);
+      max-width: 540px;
+      margin: 0 auto 36px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s ease forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.55s ease forwards;
+    }
+
+    /* ============================================================
+       BOTONES
+    ============================================================ */
+    .btn-primary {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 15px 34px;
+      border-radius: 50px;
+      background: var(--terracotta);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(201,124,93,0.35);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--terra-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,124,93,0.4);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 14px 28px;
+      border-radius: 50px;
+      border: 2px solid var(--beige-dark);
+      color: var(--text-soft);
+      background: transparent;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--terracotta);
+      background: rgba(201,124,93,0.05);
+      transform: translateY(-2px);
+    }
+
+    /* ============================================================
+       DIVIDER WAVE
+    ============================================================ */
+    .wave-divider {
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      margin-top: -2px;
+    }
+
+    .wave-divider svg { display: block; width: 100%; }
+
+    /* ============================================================
+       PARA QUIÉN ES — sección warm
+    ============================================================ */
+    .section-para-quien {
+      background: #f5ede5;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 18px;
+      line-height: 1.3;
+    }
+
+    .section-body {
+      font-size: 1.02rem;
+      color: var(--text-soft);
+      margin-bottom: 18px;
+    }
+
+    /* Chips de para quién */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      background: var(--warm-white);
+      border: 1.5px solid var(--beige-dark);
+      padding: 8px 16px;
+      border-radius: 50px;
+    }
+
+    .chip-icon { font-size: 1rem; }
+
+    /* ============================================================
+       CONTENIDOS — cards
+    ============================================================ */
+    .section-contenidos { position: relative; z-index: 1; }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 36px;
+    }
+
+    @media (max-width: 540px) {
+      .topics-grid { grid-template-columns: 1fr; }
+    }
+
+    .topic-card {
+      background: var(--warm-white);
+      border: 1.5px solid var(--beige);
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topic-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--terracotta);
+      border-radius: 4px 0 0 4px;
+      opacity: 0.55;
+    }
+
+    .topic-card:nth-child(even)::before {
+      background: var(--sage);
+    }
+
+    .topic-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .topic-icon {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .topic-title {
+      font-family: 'Lora', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .topic-desc {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      line-height: 1.55;
+    }
+
+    /* ============================================================
+       FORMATO — info práctica
+    ============================================================ */
+    .section-formato {
+      background: #edf4ef;
+      position: relative;
+      z-index: 1;
+    }
+
+    .format-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 500px) {
+      .format-cards { grid-template-columns: 1fr; }
+    }
+
+    .format-card {
+      background: white;
+      border-radius: var(--radius-md);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .format-card-icon {
+      font-size: 1.6rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .format-card-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--sage-dark);
+      margin-bottom: 4px;
+    }
+
+    .format-card-value {
+      font-size: 0.97rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .format-card-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ============================================================
+       TERAPEUTA — quién soy
+    ============================================================ */
+    .therapist-card {
+      background: var(--warm-white);
+      border: 1.5px solid var(--beige);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (max-width: 560px) {
+      .therapist-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 28px 22px;
+      }
+    }
+
+    .therapist-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 3px solid var(--beige-dark);
+    }
+
+    /* Placeholder cuando no hay foto */
+    .therapist-avatar-placeholder {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e8d5c8, #c2d8c9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      flex-shrink: 0;
+      border: 3px solid var(--beige-dark);
+    }
+
+    .therapist-name {
+      font-family: 'Lora', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .therapist-title {
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .therapist-bio {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       PRECIO + CTA
+    ============================================================ */
+    .cta-block {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      padding: 72px 24px;
+    }
+
+    .price-pill {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--warm-white);
+      border: 2px solid var(--beige-dark);
+      border-radius: var(--radius-lg);
+      padding: 32px 40px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .price-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    /* =============================================
+       PRECIO — Modifica aquí
+    ============================================= */
+    .price-amount {
+      font-family: 'Lora', serif;
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .price-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .cta-block .section-title {
+      margin-bottom: 12px;
+    }
+
+    .cta-block .section-body {
+      max-width: 480px;
+      margin: 0 auto 28px;
+    }
+
+    .cta-guarantee {
+      margin-top: 18px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* ============================================================
+       FAQ
+    ============================================================ */
+    .section-faq { position: relative; z-index: 1; }
+
+    .faq-list { margin-top: 36px; display: flex; flex-direction: column; gap: 14px; }
+
+    .faq-item {
+      background: var(--warm-white);
+      border: 1.5px solid var(--beige);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: left;
+      gap: 12px;
+    }
+
+    .faq-q:hover { background: rgba(201,124,93,0.04); }
+
+    .faq-icon {
+      font-size: 1.1rem;
+      color: var(--terracotta);
+      flex-shrink: 0;
+      transition: transform 0.3s;
+    }
+
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    .faq-a {
+      font-size: 0.93rem;
+      color: var(--text-soft);
+      line-height: 1.65;
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding: 0 20px 18px;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: #2e2520;
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =============================================
+       NOMBRE EN FOOTER — Modifica aquí
+    ============================================= */
+    footer strong {
+      color: rgba(255,255,255,0.85);
+    }
+
+    footer a {
+      color: var(--terra-light);
+      text-decoration: underline;
+    }
+
+    footer a:hover { color: #fff; }
+
+    /* ============================================================
+       ANIMACIONES
+    ============================================================ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       SCROLLBAR ESTILIZADO (desktop)
+    ============================================================ */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--beige-dark); border-radius: 10px; }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Blobs decorativos de fondo -->
+  <div class="blob-bg" aria-hidden="true"></div>
+  <div class="blob-bg-2" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       NAVBAR
+       Modifica: nombre de la terapeuta y link del botón
+  ============================================================ -->
+  <header>
+    <nav class="nav-inner">
+      <span class="nav-brand">T.O. <span>Javiera Cunill</span></span>
+      <!-- Modifica el href con el link real de inscripción -->
+      <a class="nav-cta" href="#inscripcion">Quiero inscribirme</a>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+       HERO
+       Modifica: título, subtítulo y links de botones
+  ============================================================ -->
+  <section class="hero">
+    <div class="hero-badge">✦ Taller piloto · Máximo 20 personas</div>
+
+    <h1>
+      Criar con calma:<br/>
+      <em>regulación, rutinas<br/>y límites</em>
+    </h1>
+
+    <p class="hero-sub">
+      Un taller práctico y cercano para padres y madres que quieren acompañar mejor a sus hijos pequeños, sin agotarse en el camino. Grupo reducido para que puedas preguntar, participar y llevarte herramientas reales.
+    </p>
+
+    <div class="hero-actions">
+      <!-- =============================================
+           LINK DE INSCRIPCIÓN → reemplaza el href con tu link de Tally
+      ============================================= -->
+      <a class="btn-primary" href="https://tally.so/r/J9ebVz" target="_blank" rel="noopener">
+        Reservar mi cupo →
+      </a>
+      <a class="btn-secondary" href="#contenidos">Ver contenidos</a>
+    </div>
+  </section>
+
+  <!-- Divisor de onda -->
+  <div class="wave-divider" aria-hidden="true">
+    <svg viewBox="0 0 1440 40" fill="#f5ede5" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,20 C360,45 1080,-5 1440,20 L1440,40 L0,40 Z"/>
+    </svg>
+  </div>
+
+
+  <!-- ============================================================
+       PARA QUIÉN ES
+  ============================================================ -->
+  <section class="section section-para-quien">
+    <div class="container">
+      <p class="section-label reveal">Para quién es</p>
+      <h2 class="section-title reveal">
+        ¿Te suena familiar alguna de estas situaciones?
+      </h2>
+      <p class="section-body reveal">
+        Este taller es para ti si tienes hijos entre 2 y 8 años y sientes que a veces las pataletas, los cambios de rutina o los límites te desbordan. No necesitas tener un diagnóstico ni ser experto/a en nada. Solo ganas de aprender herramientas reales.
+      </p>
+
+      <div class="chips reveal">
+        <span class="chip"><span class="chip-icon">😤</span> Las pataletas te agotan</span>
+        <span class="chip"><span class="chip-icon">🌀</span> Las rutinas no funcionan</span>
+        <span class="chip"><span class="chip-icon">😮‍💨</span> Te cuesta poner límites</span>
+        <span class="chip"><span class="chip-icon">🧩</span> Tu hijo/a tiene TEA o TDAH</span>
+        <span class="chip"><span class="chip-icon">💛</span> Quieres acompañar mejor</span>
+        <span class="chip"><span class="chip-icon">🧠</span> Tienes muchas dudas</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Divisor de onda -->
+  <div class="wave-divider" aria-hidden="true">
+    <svg viewBox="0 0 1440 40" fill="#fdf8f3" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,20 C360,-5 1080,45 1440,20 L1440,40 L0,40 Z"/>
+    </svg>
+  </div>
+
+
+  <!-- ============================================================
+       CONTENIDOS DEL TALLER
+       Modifica: íconos, títulos y descripciones de cada tema
+  ============================================================ -->
+  <section class="section section-contenidos" id="contenidos">
+    <div class="container">
+      <p class="section-label reveal">Qué vamos a ver</p>
+      <h2 class="section-title reveal">Contenidos del taller</h2>
+      <p class="section-body reveal">
+        Todo el contenido está pensado para que te lleves cosas concretas que puedas aplicar desde el lunes siguiente.
+      </p>
+
+      <div class="topics-grid">
+
+        <!-- Tema 1 -->
+        <div class="topic-card reveal">
+          <div class="topic-icon">🧘‍♀️</div>
+          <p class="topic-title">Regulación emocional</p>
+          <p class="topic-desc">Qué pasa en el cerebro de tu hijo/a cuando se desregula y cómo ayudarle a volver a la calma (sin gritar ni ceder a todo).</p>
+        </div>
+
+        <!-- Tema 2 -->
+        <div class="topic-card reveal">
+          <div class="topic-icon">🗓️</div>
+          <p class="topic-title">Rutinas que sí funcionan</p>
+          <p class="topic-desc">Cómo diseñar rutinas simples y predecibles que reduzcan la resistencia y le den seguridad a tu hijo/a.</p>
+        </div>
+
+        <!-- Tema 3 -->
+        <div class="topic-card reveal">
+          <div class="topic-icon">🚧</div>
+          <p class="topic-title">Límites con empatía</p>
+          <p class="topic-desc">La diferencia entre ser estricto/a y ser claro/a. Cómo sostener un límite sin culpa y sin peleas eternas.</p>
+        </div>
+
+        <!-- Tema 4 -->
+        <div class="topic-card reveal">
+          <div class="topic-icon">💚</div>
+          <p class="topic-title">Sin agotamiento parental</p>
+          <p class="topic-desc">Herramientas para cuidarte también a ti. Porque no puedes dar lo que no tienes, y acompañar bien no significa sacrificarse.</p>
+        </div>
+
+        <!-- Tema 5 -->
+        <div class="topic-card reveal">
+          <div class="topic-icon">⚖️</div>
+          <p class="topic-title">Empatía + estructura</p>
+          <p class="topic-desc">Cómo combinar la conexión emocional con la claridad conductual. No es todo permisivo ni todo rígido.</p>
+        </div>
+
+        <!-- Tema 6 -->
+        <div class="topic-card reveal">
+          <div class="topic-icon">💬</div>
+          <p class="topic-title">Preguntas en vivo</p>
+          <p class="topic-desc">Espacio para que puedas consultar tus dudas específicas en el momento, con una terapeuta de verdad.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Divisor de onda -->
+  <div class="wave-divider" aria-hidden="true">
+    <svg viewBox="0 0 1440 40" fill="#edf4ef" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,20 C360,45 1080,-5 1440,20 L1440,40 L0,40 Z"/>
+    </svg>
+  </div>
+
+
+  <!-- ============================================================
+       FORMATO DEL TALLER
+       Modifica: fecha, duración, cupos, plataforma
+  ============================================================ -->
+  <section class="section section-formato">
+    <div class="container">
+      <p class="section-label reveal">Cómo funciona</p>
+      <h2 class="section-title reveal">Formato del taller</h2>
+
+      <div class="format-cards">
+
+        <!-- =============================================
+             FECHA — Modifica aquí cuando la tengas
+        ============================================= -->
+        <div class="format-card reveal">
+          <div class="format-card-icon">📅</div>
+          <div>
+            <p class="format-card-label">Fecha</p>
+            <p class="format-card-value">Miércoles 17 de junio · 19:00 hrs</p>
+            <p class="format-card-note">Se notificará por correo al inscribirse</p>
+          </div>
+        </div>
+
+        <!-- =============================================
+             DURACIÓN — Modifica aquí
+        ============================================= -->
+        <div class="format-card reveal">
+          <div class="format-card-icon">⏱️</div>
+          <div>
+            <p class="format-card-label">Duración</p>
+            <p class="format-card-value">Aprox. 90 minutos</p>
+            <p class="format-card-note">Incluye tiempo de preguntas</p>
+          </div>
+        </div>
+
+        <!-- PLATAFORMA -->
+        <div class="format-card reveal">
+          <div class="format-card-icon">💻</div>
+          <div>
+            <p class="format-card-label">Plataforma</p>
+            <p class="format-card-value">Google Meet</p>
+            <p class="format-card-note">Link enviado al confirmar pago</p>
+          </div>
+        </div>
+
+        <!-- =============================================
+             CUPOS — Modifica aquí
+        ============================================= -->
+        <div class="format-card reveal" style="border-color: var(--terra-light); background: #fff8f5;">
+          <div class="format-card-icon">🪑</div>
+          <div>
+            <p class="format-card-label" style="color: var(--terracotta);">Cupos limitados</p>
+            <p class="format-card-value">Máximo 20 personas</p>
+            <p class="format-card-note">Para que sea cercano, participativo y cómodo para resolver dudas</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Banner de experiencia personalizada -->
+      <div class="small-group-banner reveal">
+        <span class="sgb-icon">🤝</span>
+        <div>
+          <p class="sgb-title">Esto no es una charla masiva</p>
+          <p class="sgb-body">El grupo reducido es intencional. Quiero que puedas hacer tus preguntas, compartir tu realidad y llevarte algo concreto para tu familia, no una presentación genérica que aplica para cualquiera.</p>
+        </div>
+      </div>
+
+  <!-- Divisor de onda -->
+  <div class="wave-divider" aria-hidden="true">
+    <svg viewBox="0 0 1440 40" fill="#fdf8f3" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,20 C360,-5 1080,45 1440,20 L1440,40 L0,40 Z"/>
+    </svg>
+  </div>
+
+
+  <!-- ============================================================
+       QUIÉN SOY — Terapeuta
+       Modifica: nombre, título, bio y foto (o deja el placeholder)
+  ============================================================ -->
+  <section class="section" id="sobre-mi">
+    <div class="container">
+      <p class="section-label reveal">Quién lo facilita</p>
+      <h2 class="section-title reveal">Sobre mí</h2>
+
+      <div class="therapist-card reveal">
+
+        <!-- =============================================
+             FOTO: Si tienes una foto, reemplaza el placeholder
+             con: <img src="foto.jpg" alt="Valentina" class="therapist-avatar" />
+        ============================================= -->
+        <div class="therapist-avatar-placeholder" aria-hidden="true">🌿</div>
+
+        <div>
+          <!-- Modifica nombre y título profesional -->
+          <p class="therapist-name">Javiera Cunill</p>
+          <p class="therapist-title">Terapeuta Ocupacional Infantil</p>
+
+          <!-- Modifica la bio con tus palabras -->
+          <p class="therapist-bio">
+            Trabajo con niños pequeños y sus familias en el área de regulación sensorial, conductual y emocional. He acompañado a más de 70 familias y sé de primera mano que los papás y mamás también necesitan herramientas reales para la casa, no solo teoría.
+          </p>
+          <p class="therapist-bio" style="margin-top: 10px;">
+            Este taller nace de las preguntas que más se repiten en las sesiones: <em>"¿Y yo qué hago cuando pasa esto?"</em>. Mi enfoque es práctico, sin culpa y sin juicio.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PRECIO + CTA FINAL
+       Modifica: precio, textos y link de inscripción
+  ============================================================ -->
+  <div class="cta-block" id="inscripcion">
+    <p class="section-label">Inscripción</p>
+    <h2 class="section-title">¿Te inscribes?</h2>
+    <p class="section-body">
+      El pago se realiza vía Flow y es muy simple. Una vez confirmado, recibes el link de Google Meet por correo.
+    </p>
+
+    <div class="price-pill reveal">
+      <p class="price-label">Valor taller piloto</p>
+      <!-- =============================================
+           PRECIO — Modifica aquí
+      ============================================= -->
+      <p class="price-amount">$10.000</p>
+      <p class="price-note">CLP por persona · Pago único vía Flow</p>
+    </div>
+
+    <!-- =============================================
+         LINK DE INSCRIPCIÓN → reemplaza con tu link de Tally
+    ============================================= -->
+    <div>
+      <a class="btn-primary" href="https://tally.so/r/J9ebVz" target="_blank" rel="noopener" style="font-size: 1.05rem; padding: 17px 40px;">
+        Quiero inscribirme →
+      </a>
+    </div>
+
+    <p class="cta-guarantee">
+      🔒 &nbsp;Tus datos están seguros · Plataforma de pago certificada
+    </p>
+  </div>
+
+
+  <!-- ============================================================
+       PREGUNTAS FRECUENTES
+       Modifica: preguntas y respuestas según lo que necesites
+  ============================================================ -->
+  <section class="section section-faq">
+    <div class="container">
+      <p class="section-label reveal">Dudas frecuentes</p>
+      <h2 class="section-title reveal">Preguntas frecuentes</h2>
+
+      <div class="faq-list reveal">
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            ¿Necesito tener un hijo/a con diagnóstico para participar?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            Para nada. El taller está pensado para cualquier papá o mamá que quiera entender mejor la regulación emocional y tener más herramientas. Tengas o no un diagnóstico en la familia, el contenido te va a servir.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            ¿Qué edad tienen que tener los niños/as?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            El taller se enfoca principalmente en la primera infancia y niños pequeños, entre los 2 y los 8 años aproximadamente. Igual es útil si tienes hijos un poco mayores, pero el foco del contenido está en esa etapa.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            ¿Cómo funciona el pago?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            Te inscribes en el formulario y luego te llegará un link de pago por Flow. Una vez que completes el pago, te enviamos el link de Google Meet por correo electrónico. Simple y rápido.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            ¿Qué pasa si no puedo conectarme a esa hora?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <!-- Modifica esta respuesta si tendrás grabación o no -->
+            Para este primer taller piloto estamos evaluando si lo dejamos grabado. Lo confirmaremos antes de la fecha y te avisaremos por correo.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            ¿Puedo hacer preguntas durante el taller?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            Sí, y es parte del formato. El taller tiene un espacio al final especialmente para eso. También se pueden hacer preguntas por el chat durante la sesión. La idea es que sea un espacio cercano, no una conferencia magistral.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+       Modifica: nombre, correo y redes sociales
+  ============================================================ -->
+  <footer>
+    <p>
+      <strong>T.O. Javiera Cunill</strong> &middot; Terapeuta Ocupacional Infantil &middot; Chile
+    </p>
+    <p style="margin-top: 8px;">
+      <!-- Modifica con tu correo real -->
+      ¿Tienes alguna consulta? Escríbenos a
+      <a href="mailto:hola@ejemplo.cl">hola@ejemplo.cl</a>
+    </p>
+    <p style="margin-top: 16px; font-size: 0.78rem; opacity: 0.6;">
+      © 2025 · Hecho con cariño 🌿
+    </p>
+  </footer>
+
+
+  <!-- ============================================================
+       JAVASCRIPT: Scroll reveal + FAQ accordion
+  ============================================================ -->
+  <script>
+    // ——— Scroll reveal ———
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // ——— FAQ accordion ———
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+
+        // Cierra todos primero
+        document.querySelectorAll('.faq-item').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+        });
+
+        // Si no estaba abierto, ábrelo
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
